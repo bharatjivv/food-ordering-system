@@ -1,4 +1,3 @@
-//Logic for hanburger menu.
 let open = document.querySelector(".open");
 let close = document.querySelector(".close");
 let side_bar = document.querySelector(".side-bar");
@@ -13,12 +12,8 @@ close.addEventListener("click",function(){
     side_bar.style.display = "none";
 })
 
-
-//This variable call data from data.json file
 const FetchData = 'https://raw.githubusercontent.com/saksham-accio/f2_contest_3/main/food.json';
 
-
-// In This function all the menu items are render on the display from json file.
 document.addEventListener("DOMContentLoaded", function(){
 
   let cardSection = document.querySelector(".card-section");
@@ -49,8 +44,6 @@ document.addEventListener("DOMContentLoaded", function(){
 
   getMenu();
 
-
-  // In This function random order for burger are placed.
   function takeOrder() {
     return new Promise(resolve => {
       setTimeout(() => {
@@ -78,9 +71,6 @@ document.addEventListener("DOMContentLoaded", function(){
     });
   }
   
-
-
-  // In This function the status of order and payment statuse are returned.
   function orderPrep(){
     return new Promise(resolve => {
       setTimeout(() => {
@@ -90,8 +80,6 @@ document.addEventListener("DOMContentLoaded", function(){
     })
   }
 
-
-  // In This function the status of order and payment statuse are returned.
   function payOrder(){
     return new Promise(resolve => {
       setTimeout(() => {
@@ -101,23 +89,19 @@ document.addEventListener("DOMContentLoaded", function(){
     })
   }
 
-
-  //In this fuction a thankyou message is returned after the payment is done.
   function thankyou(){
     alert('thankyou for eating with us today!');
   }
 
-
-  //This is the main function which control the flow of all the function.
   function main() {
     takeOrder()
       .then(order => {
         console.log('Your Order:', order);
-        return orderPrep(); // Return the promise
+        return orderPrep(); 
       })
       .then(orderStatus => {
         console.log('Order Preparation Status:', orderStatus);
-        return payOrder(); // Return the promise
+        return payOrder(); // Return promise
       })
       .then(payOrderStatus => {
         console.log('Payment Status:', payOrderStatus);
